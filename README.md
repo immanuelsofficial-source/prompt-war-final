@@ -1,14 +1,20 @@
-# AETHER-DMSP — Agentic AI Disaster Assessment & Emergency Response System
+<div align="center">
+<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
+</div>
 
-Built for **PromptWars × TechSpark** (aligned with **ISRO's Disaster Management Support Programme** and Earth Observation missions).
+# Run and deploy your AI Studio app
 
-## Live Universal Link (GitHub Pages)
-Once pushed to `main` and GitHub Pages (Source: **GitHub Actions** or **Deploy from branch `main`**) is enabled in repository Settings → Pages, the live site is available at:
-`https://immanuelsofficial-source.github.io/prompt-wars/`
+This contains everything you need to run your app locally.
 
-## Key Capabilities
-- **Multimodal & Multi-Temporal EO Ingestion**: Optical HR, SAR Radar, and Hyperspectral views with an interactive Pre ↔ Post split slider.
-- **Onboard Edge UAV Analytics**: Annotated 3D-extruded UAV video feed synced with the drone's ground FOV cone on the GIS map, plus custom video/image upload.
-- **Pinhole + Euler Georeferencing Engine (≤ 10 m Target)**: Interactive calibration sliders for camera pitch, focal length, altitude AGL, and GNSS/IMU jitter with live Mean Positional Error (MPE), RMSE, and threshold chart.
-- **5-Agent Collaborative AI Pipeline**: Image Interpretation, Damage Assessment, Spatial Reasoning (Dijkstra accessible routing), Prioritization, and Explainable Response Planning.
-- **GeoJSON & CSV Export**: One-click RFC 7946 `.geojson` and `.csv` download of all georeferenced detection records.
+View your app in AI Studio: https://ai.studio/apps/6c28ea00-c5ed-4a6e-8e25-75443888c046
+
+## Run Locally
+
+**Prerequisites:**  Node.js
+
+
+1. Install dependencies:
+   `npm install`
+2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+3. Run the app:
+   `npm run dev`
