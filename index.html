@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AETHER-DMSP | Agentic AI Disaster Assessment & Emergency Response</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- STICKY TOP NAVIGATION -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-cluster">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-title">
+            <span>AETHER-DMSP</span>
+            <span class="badge-pill">PromptWars × TechSpark</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="status-pills">
+          <span class="status-chip status-chip-live">
+            <span class="status-dot"></span>
+            <span id="agentStatusText">5 Agents Ready</span>
+          </span>
+          <span class="status-chip mono" id="edgeTelemetryPill">ORIN-EDGE · 28.4 FPS</span>
+          <span class="status-chip status-chip-ok mono" id="geoErrorPill">MPE: 3.8m / ≤10m PASS</span>
+        </div>
+
+        <div class="action-buttons">
+          <button id="openArchitectureBtn" class="btn btn-ghost">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <span>Architecture</span>
+          </button>
+          <button id="openGlossaryBtn" class="btn btn-ghost">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            <span>Glossary</span>
+          </button>
+          <button id="runAgentsBtn" class="btn btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            <span>Run Agentic Pipeline</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- SECTION 1: HERO OVERVIEW & KPI TELEMETRY -->
+    <section class="page-section">
+      <div class="section-header-row">
+        <div class="hero-copy">
+          <span class="micro-label">ISRO Disaster Management Support Programme · Earth Observation &amp; UAV Fusion</span>
+          <h1>Disaster Assessment &amp; Agentic Response</h1>
+          <p class="lead-text">
+            Fuse multi-temporal satellite imagery, onboard edge UAV detections, and georeferenced road networks to prioritize rescue operations within a ≤ 10 m positional accuracy target.
+          </p>
+        </div>
+
+        <div class="scenario-picker-card">
+          <label class="field-label" for="scenarioSelect">Active Disaster Scenario</label>
+          <select id="scenarioSelect" class="form-control">
+            <option value="flood">Flash Flood — Godavari Basin Sector 4</option>
+            <option value="cyclone">Severe Cyclone — Coastal Corridor East</option>
+            <option value="earthquake">Seismic Rupture — Urban Zone Alpha</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="card kpi-card">
+          <div class="kpi-head">
+            <span class="micro-label">Detected People</span>
+            <svg width="18" height="18" class="icon-danger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="kpi-value" id="kpiPeople">0</div>
+          <div class="kpi-sub">Urgent rescue targets</div>
+        </div>
+
+        <div class="card kpi-card">
+          <div class="kpi-head">
+            <span class="micro-label">Damaged Structures</span>
+            <svg width="18" height="18" class="icon-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>
+          </div>
+          <div class="kpi-value" id="kpiBuildings">0</div>
+          <div class="kpi-sub">Multi-temporal delta</div>
+        </div>
+
+        <div class="card kpi-card">
+          <div class="kpi-head">
+            <span class="micro-label">Vehicles / Obstacles</span>
+            <svg width="18" height="18" class="icon-indigo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+          </div>
+          <div class="kpi-value" id="kpiVehicles">0</div>
+          <div class="kpi-sub">Georeferenced assets</div>
+        </div>
+
+        <div class="card kpi-card">
+          <div class="kpi-head">
+            <span class="micro-label">Blocked Roads</span>
+            <svg width="18" height="18" class="icon-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          </div>
+          <div class="kpi-value" id="kpiBlockedRoads">0</div>
+          <div class="kpi-sub">Click map road to toggle</div>
+        </div>
+
+        <div class="card kpi-card">
+          <div class="kpi-head">
+            <span class="micro-label">Georef Error (MPE)</span>
+            <svg width="18" height="18" class="icon-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="kpi-value text-ok" id="kpiMpe">3.8 m</div>
+          <div class="kpi-sub">Target mean error ≤ 10 m</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: OPERATIONS WORKSPACE (CONTROLS, MAP, UAV VIDEO, CALIBRATION, RECORDS) -->
+    <section class="page-section">
+      <div class="toolbar-row">
+        <div class="tab-bar" role="tablist">
+          <button class="stage-tab active" data-view="split">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/></svg>
+            <span>Command View</span>
+          </button>
+          <button class="stage-tab" data-view="georef">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" x2="18" y1="12" y2="12"/><line x1="6" x2="2" y1="12" y2="12"/><line x1="12" x2="12" y1="6" y2="2"/><line x1="12" x2="12" y1="22" y2="18"/></svg>
+            <span>Georeferencing (≤ 10m)</span>
+          </button>
+          <button class="stage-tab" data-view="records">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/></svg>
+            <span>Detection Records</span>
+          </button>
+        </div>
+
+        <div class="export-actions">
+          <button id="exportGeoJsonBtn" class="btn btn-secondary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            <span>Export GeoJSON</span>
+          </button>
+          <button id="exportCsvBtn" class="btn btn-secondary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            <span>Export CSV</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- VIEW 1: SPLIT COMMAND WORKSPACE -->
+      <div id="viewSplit" class="stage-view active">
+        <div class="workspace-grid">
+          <!-- LEFT CONTROL CARD -->
+          <aside class="card controls-card">
+            <div class="card-header">
+              <div>
+                <h2>Multisource Controls</h2>
+                <p class="card-sub">Satellite layers, filters &amp; edge telemetry</p>
+              </div>
+            </div>
+
+            <div class="control-stack">
+              <div class="field-block">
+                <label class="field-label">ISRO Earth Observation Sensor</label>
+                <div class="segmented-control" id="imageryModeGroup">
+                  <button class="seg-btn active" data-mode="optical">Optical</button>
+                  <button class="seg-btn" data-mode="sar">SAR</button>
+                  <button class="seg-btn" data-mode="hyperspectral">Hyper</button>
+                </div>
+              </div>
+
+              <div class="field-block">
+                <div class="field-label-row">
+                  <label class="field-label" for="temporalSlider">Multi-Temporal Split (Pre ↔ Post)</label>
+                  <span class="mono micro-val" id="temporalPctLabel">65% Post</span>
+                </div>
+                <input type="range" id="temporalSlider" min="0" max="100" value="65" class="range-input" />
+                <div class="slider-legend">
+                  <span>Pre-Event</span>
+                  <span>Post-Event</span>
+                </div>
+              </div>
+
+              <div class="field-block">
+                <label class="field-label">Geospatial Layers</label>
+                <div class="toggle-list">
+                  <label class="toggle-item"><input type="checkbox" id="layerDetections" checked /><span>Detected Objects</span></label>
+                  <label class="toggle-item"><input type="checkbox" id="layerDamage" checked /><span>Affected &amp; Flooded Zones</span></label>
+                  <label class="toggle-item"><input type="checkbox" id="layerRoads" checked /><span>Road Accessibility</span></label>
+                  <label class="toggle-item"><input type="checkbox" id="layerRoutes" checked /><span>AI Response Routes</span></label>
+                  <label class="toggle-item"><input type="checkbox" id="layerFacilities" checked /><span>Hospitals &amp; Shelters</span></label>
+                  <label class="toggle-item"><input type="checkbox" id="layerPopulation" /><span>Population Heatmap</span></label>
+                  <label class="toggle-item"><input type="checkbox" id="layerUavPath" checked /><span>UAV Track &amp; FOV Cone</span></label>
+                </div>
+              </div>
+
+              <div class="field-block">
+                <label class="field-label">Object Class Filter</label>
+                <div class="chip-grid" id="classFilterChips">
+                  <button class="filter-chip active" data-class="all">All</button>
+                  <button class="filter-chip active" data-class="person">Person</button>
+                  <button class="filter-chip active" data-class="vehicle">Vehicle</button>
+                  <button class="filter-chip active" data-class="building">Building</button>
+                  <button class="filter-chip active" data-class="affected_area">Affected Area</button>
+                </div>
+              </div>
+
+              <div class="field-block">
+                <label class="field-label">UAV GNSS &amp; Edge Inference</label>
+                <div class="telemetry-grid">
+                  <div class="telem-box">
+                    <span class="telem-label">GNSS Lat/Lon</span>
+                    <span class="telem-val mono" id="telemLatLon">17.0042, 81.7784</span>
+                  </div>
+                  <div class="telem-box">
+                    <span class="telem-label">Altitude AGL</span>
+                    <span class="telem-val mono" id="telemAlt">118.4 m</span>
+                  </div>
+                  <div class="telem-box">
+                    <span class="telem-label">Yaw / Pitch / Roll</span>
+                    <span class="telem-val mono" id="telemOrient">142° / -48° / 1.2°</span>
+                  </div>
+                  <div class="telem-box">
+                    <span class="telem-label">Intrinsics</span>
+                    <span class="telem-val mono" id="telemIntrinsics">24mm · 1080p</span>
+                  </div>
+                  <div class="telem-box">
+                    <span class="telem-label">Edge Runtime</span>
+                    <span class="telem-val mono">YOLOv8s-TRT</span>
+                  </div>
+                  <div class="telem-box">
+                    <span class="telem-label">Power / VRAM</span>
+                    <span class="telem-val mono" id="telemPower">19.2 W · 3.4 GB</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field-block">
+                <label class="field-label">Custom UAV Media Upload</label>
+                <label class="upload-dropzone" for="customMediaInput">
+                  <input type="file" id="customMediaInput" accept="video/*,image/*" hidden />
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                  <span class="upload-title">Upload Drone Video or Image</span>
+                  <span class="upload-hint">Applies simulated bounding-box overlay</span>
+                </label>
+                <button id="resetMediaBtn" class="btn btn-ghost btn-sm hidden">Restore Built-in Stream</button>
+              </div>
+            </div>
+          </aside>
+
+          <!-- RIGHT VISUALIZATION COLUMN: GIS MAP + ANNOTATED UAV VIDEO -->
+          <div class="visuals-column">
+            <!-- Post-Mission GIS Map -->
+            <div class="card media-card">
+              <div class="card-header">
+                <div>
+                  <h2>Post-Mission Geospatial Map</h2>
+                  <p class="card-sub mono" id="mapCoordReadout">Cursor: 17.00200° N, 81.78050° E</p>
+                </div>
+                <div class="map-tools">
+                  <button class="btn-icon-sq" id="zoomInBtn" title="Zoom In">+</button>
+                  <button class="btn-icon-sq" id="zoomOutBtn" title="Zoom Out">−</button>
+                  <button class="btn-icon-sq" id="resetMapBtn" title="Reset Extent">⌖</button>
+                </div>
+              </div>
+              <div class="canvas-wrapper map-wrapper">
+                <canvas id="gisMapCanvas"></canvas>
+                <div class="map-legend">
+                  <span class="leg-item"><i class="sw sw-person"></i>Person</span>
+                  <span class="leg-item"><i class="sw sw-vehicle"></i>Vehicle</span>
+                  <span class="leg-item"><i class="sw sw-building"></i>Building</span>
+                  <span class="leg-item"><i class="sw sw-zone"></i>Affected Area</span>
+                  <span class="leg-item"><i class="sw sw-route"></i>AI Route</span>
+                </div>
+                <div id="mapTooltip" class="map-tooltip hidden"></div>
+              </div>
+            </div>
+
+            <!-- Annotated UAV Video Feed -->
+            <div class="card media-card">
+              <div class="card-header">
+                <div>
+                  <h2>Annotated UAV Video Feed</h2>
+                  <p class="card-sub mono" id="videoMetaLine">Frame #001 · Edge BBox + GNSS Sync</p>
+                </div>
+                <div class="video-controls-inline">
+                  <button id="playPauseVideoBtn" class="btn btn-secondary btn-sm">❚❚ Pause</button>
+                  <button id="toggleBboxBtn" class="btn btn-ghost btn-sm active">Boxes ON</button>
+                </div>
+              </div>
+              <div class="video-wrapper">
+                <canvas id="uavVideoCanvas"></canvas>
+                <video id="customVideoElement" class="hidden" muted loop playsinline></video>
+                <canvas id="customOverlayCanvas" class="hidden overlay-canvas"></canvas>
+              </div>
+              <div class="video-scrubber-bar">
+                <span class="mono" id="videoTimeLabel">00:00 / 00:24</span>
+                <input type="range" id="videoScrubber" min="0" max="240" value="0" class="range-input" />
+                <span class="badge-pill mono">TRT 28 FPS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 2: GEOREFERENCING CALIBRATOR & ACCURACY EVALUATION -->
+      <div id="viewGeoref" class="stage-view">
+        <div class="two-col-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Camera Intrinsics &amp; Orientation Model</h2>
+                <p class="card-sub">Pinhole ray-ground projection for WGS84 estimation</p>
+              </div>
+              <span class="badge-pill">Target ≤ 10m</span>
+            </div>
+            <div class="georef-body">
+              <p class="body-muted">
+                Adjust UAV GNSS and camera parameters below to inspect how 2D pixel bounding boxes <code>[x, y, w, h]</code> project onto ground coordinates and affect positional accuracy.
+              </p>
+              <div class="calibrator-grid">
+                <div class="field-block">
+                  <div class="field-label-row"><label class="field-label" for="calPitch">Camera Pitch (deg)</label><span class="mono micro-val" id="calPitchVal">-48°</span></div>
+                  <input type="range" id="calPitch" min="-85" max="-20" value="-48" class="range-input" />
+                </div>
+                <div class="field-block">
+                  <div class="field-label-row"><label class="field-label" for="calFocal">Focal Length (mm)</label><span class="mono micro-val" id="calFocalVal">24 mm</span></div>
+                  <input type="range" id="calFocal" min="16" max="50" value="24" class="range-input" />
+                </div>
+                <div class="field-block">
+                  <div class="field-label-row"><label class="field-label" for="calAlt">UAV Altitude AGL (m)</label><span class="mono micro-val" id="calAltVal">118 m</span></div>
+                  <input type="range" id="calAlt" min="50" max="250" value="118" class="range-input" />
+                </div>
+                <div class="field-block">
+                  <div class="field-label-row"><label class="field-label" for="calNoise">GNSS / IMU Jitter (σ m)</label><span class="mono micro-val" id="calNoiseVal">2.5 m</span></div>
+                  <input type="range" id="calNoise" min="0.5" max="12" step="0.5" value="2.5" class="range-input" />
+                </div>
+              </div>
+              <div class="formula-box mono">
+                P_ground = P_uav + h_AGL · (R_yaw · R_pitch · R_roll · K⁻¹ · [u, v, 1]ᵀ) / (−z_ray)
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Positional Error Evaluation</h2>
+                <p class="card-sub">Measured against 10 m competition threshold</p>
+              </div>
+              <span class="badge-pill badge-ok" id="accuracyPassBadge">WITHIN TARGET</span>
+            </div>
+            <div class="accuracy-metrics-row">
+              <div class="acc-stat">
+                <span class="micro-label">Mean Error</span>
+                <span class="acc-num mono" id="evalMpe">3.82 m</span>
+              </div>
+              <div class="acc-stat">
+                <span class="micro-label">RMSE</span>
+                <span class="acc-num mono" id="evalRmse">4.21 m</span>
+              </div>
+              <div class="acc-stat">
+                <span class="micro-label">Max Error</span>
+                <span class="acc-num mono" id="evalMax">7.90 m</span>
+              </div>
+              <div class="acc-stat">
+                <span class="micro-label">≤ 10m Pass</span>
+                <span class="acc-num mono" id="evalPct">100%</span>
+              </div>
+            </div>
+            <canvas id="errorChartCanvas" height="230"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 3: GEOREFERENCED DETECTION RECORDS -->
+      <div id="viewRecords" class="stage-view">
+        <div class="card">
+          <div class="card-header records-header">
+            <div>
+              <h2>Georeferenced Detection Records</h2>
+              <p class="card-sub">Object class, bounding box, WGS84 coordinates, timestamp &amp; positional error</p>
+            </div>
+            <div class="records-tools">
+              <div class="search-field">
+                <input type="text" id="recordSearchInput" class="form-control" placeholder="Search class, ID, zone..." />
+              </div>
+              <button id="previewGeoJsonBtn" class="btn btn-secondary">Inspect GeoJSON</button>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Class</th>
+                  <th>Bounding Box [x, y, w, h]</th>
+                  <th>Latitude, Longitude</th>
+                  <th>Alt (m)</th>
+                  <th>Timestamp</th>
+                  <th>Damage</th>
+                  <th>Conf</th>
+                  <th>Error (m)</th>
+                </tr>
+              </thead>
+              <tbody id="recordsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: AGENTIC AI ORCHESTRATION & EXPLAINABLE RESPONSE PLANS -->
+    <section class="page-section">
+      <div class="section-heading">
+        <span class="micro-label">Autonomous Multi-Agent Decision Support</span>
+        <h2>Agentic Reasoning &amp; Response Planning</h2>
+      </div>
+
+      <div class="two-col-grid">
+        <!-- Left Card: 5-Agent Pipeline + Trace Console -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Multi-Agent Execution Pipeline</h2>
+              <p class="card-sub">Collaborative perception, damage, spatial &amp; triage agents</p>
+            </div>
+            <span class="badge-pill mono" id="traceStepCounter">5/5 COMPLETE</span>
+          </div>
+
+          <div class="agent-pipeline" id="agentPipelineList"></div>
+
+          <div class="console-block">
+            <label class="field-label">Inter-Agent Reasoning Trace</label>
+            <div class="agent-console mono" id="agentConsoleLog"></div>
+          </div>
+        </div>
+
+        <!-- Right Card: Explainable Response Plans -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Explainable Response Recommendations</h2>
+              <p class="card-sub">Priority-ranked rescue dispatches &amp; verified accessible routes</p>
+            </div>
+            <span class="badge-pill" id="planCountBadge">0 ZONES</span>
+          </div>
+
+          <div class="recommendations-list" id="recommendationsList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBanner" class="toast hidden"></div>
+
+  <!-- MODAL: ISRO & ARCHITECTURE OVERVIEW -->
+  <div id="architectureModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3>System Architecture &amp; ISRO Earth Observation Linkage</h3>
+          <p class="card-sub">Aligned with ISRO's Disaster Management Support Programme (DMSP)</p>
+        </div>
+        <button class="btn-icon-sq close-modal" data-target="architectureModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="arch-grid">
+          <div class="arch-card">
+            <h4>1. Multisource EO + UAV Ingestion</h4>
+            <p>Fuses ISRO high-resolution optical imagery (Cartosat class), cloud-penetrating Synthetic Aperture Radar (RISAT/EOS-04 SAR), hyperspectral surface bands, and low-altitude UAV video with GNSS + IMU + camera intrinsics.</p>
+          </div>
+          <div class="arch-card">
+            <h4>2. Edge-Optimized Inference Pipeline</h4>
+            <p>Quantized FP16 deep learning detectors run onboard embedded GPUs (e.g., NVIDIA Jetson Orin) for real-time identification of people, vehicles, buildings, and flooded/damaged regions.</p>
+          </div>
+          <div class="arch-card">
+            <h4>3. Pinhole &amp; Euler Georeferencing</h4>
+            <p>Transforms 2D image bounding boxes into WGS84 coordinates using camera intrinsic matrix <code>K</code>, gimbal orientation <code>(yaw, pitch, roll)</code>, and UAV GNSS elevation—consistently meeting the <strong>≤ 10 m</strong> mean positional error benchmark.</p>
+          </div>
+          <div class="arch-card">
+            <h4>4. Collaborative Agentic AI Core</h4>
+            <p>Five specialized agents—Perception, Damage Change, Spatial Reasoning, Prioritization, and Resource Planning—reason over road accessibility, hospitals, shelters, and population density to produce explainable dispatch plans.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: QUICK GLOSSARY -->
+  <div id="glossaryModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3>Technical Glossary</h3>
+          <p class="card-sub">Key domain terms implemented across this platform</p>
+        </div>
+        <button class="btn-icon-sq close-modal" data-target="glossaryModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="glossary-grid" id="glossaryGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: GEOJSON INSPECTOR -->
+  <div id="geoJsonModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3>Live GeoJSON FeatureCollection Preview</h3>
+          <p class="card-sub">RFC 7946 compliant georeferenced detection records</p>
+        </div>
+        <button class="btn-icon-sq close-modal" data-target="geoJsonModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <pre class="code-preview mono" id="geoJsonPreviewCode"></pre>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/scenarios.js"></script>
+  <script src="utils/georeferencing.js"></script>
+  <script src="agents/pipeline.js"></script>
+  <script src="components/videoEngine.js"></script>
+  <script src="components/mapEngine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
